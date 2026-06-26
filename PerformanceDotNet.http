@@ -1,0 +1,6 @@
+@PerformanceDotNet_HostAddress = http://localhost:5091
+
+GET {{PerformanceDotNet_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
