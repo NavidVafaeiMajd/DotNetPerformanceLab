@@ -1,11 +1,12 @@
 {
   "version": 2,
-  "dgSpecHash": "iPLaWrGqusU=",
+  "dgSpecHash": "ZqznnKOPfi8=",
   "success": true,
   "projectFilePath": "/home/navid/Documents/PerformanceDotNet/PerformanceDotNet.csproj",
   "expectedPackageFiles": [
     "/home/navid/.nuget/packages/azure.core/1.47.1/azure.core.1.47.1.nupkg.sha512",
     "/home/navid/.nuget/packages/azure.identity/1.14.2/azure.identity.1.14.2.nupkg.sha512",
+    "/home/navid/.nuget/packages/bogus/35.6.5/bogus.35.6.5.nupkg.sha512",
     "/home/navid/.nuget/packages/humanizer.core/2.14.1/humanizer.core.2.14.1.nupkg.sha512",
     "/home/navid/.nuget/packages/microsoft.aspnetcore.openapi/10.0.9/microsoft.aspnetcore.openapi.10.0.9.nupkg.sha512",
     "/home/navid/.nuget/packages/microsoft.bcl.asyncinterfaces/8.0.0/microsoft.bcl.asyncinterfaces.8.0.0.nupkg.sha512",
