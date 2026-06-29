@@ -17,10 +17,7 @@ public class StatsController : ControllerBase
     [HttpGet]
     public async Task<IActionResult> Get()
     {
-        var result = new
-        {
-            Products = await _db.Products.ToArrayAsync(),
-        };
+        var result = new { Products = await _db.Products.CountAsync()  };
 
         return Ok(result);
     }

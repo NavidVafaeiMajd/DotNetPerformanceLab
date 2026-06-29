@@ -1,3 +1,4 @@
+#for run docker compose up --build for Production
 version: '3.8'
 
 services:
