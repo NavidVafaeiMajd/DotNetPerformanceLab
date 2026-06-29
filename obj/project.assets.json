@@ -3229,19 +3229,19 @@
     ]
   },
   "packageFolders": {
-    "/root/.nuget/packages/": {}
+    "/home/navid/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/src/PerformanceDotNet.csproj",
+      "projectUniqueName": "/home/navid/Documents/PerformanceDotNet/PerformanceDotNet.csproj",
       "projectName": "PerformanceDotNet",
-      "projectPath": "/src/PerformanceDotNet.csproj",
-      "packagesPath": "/root/.nuget/packages/",
-      "outputPath": "/src/obj/",
+      "projectPath": "/home/navid/Documents/PerformanceDotNet/PerformanceDotNet.csproj",
+      "packagesPath": "/home/navid/.nuget/packages/",
+      "outputPath": "/home/navid/Documents/PerformanceDotNet/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "/root/.nuget/NuGet/NuGet.Config"
+        "/home/navid/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net10.0"

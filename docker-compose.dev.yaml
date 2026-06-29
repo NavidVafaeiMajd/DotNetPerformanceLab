@@ -14,6 +14,9 @@ services:
       ConnectionStrings__DefaultConnection: "Server=sqlserver;Database=PerformanceDb;User Id=sa;Password=YourStrongPassword123!;TrustServerCertificate=True"
     volumes:
       - .:/src
+      - /src/bin 
+      - /src/obj
+      - nuget_cache:/root/.nuget/packages
 
   sqlserver:
     image: mcr.microsoft.com/mssql/server:2022-latest
@@ -34,3 +37,4 @@ services:
 
 volumes:
   sql_data:
+  nuget_cache:
