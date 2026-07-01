@@ -17,6 +17,14 @@ builder.Services.AddOpenApi();
 
 builder.Services.AddMemoryCache();
 
+builder.Services.AddStackExchangeRedisCache(options =>
+{
+    options.Configuration =
+        builder.Configuration["Redis:ConnectionString"];
+
+    options.InstanceName = "PerformanceDotNet:";
+});
+
 builder.Services.AddDbContext<PerformanceDotNetContext>(options =>
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("DefaultConnection"),

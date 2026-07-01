@@ -12,6 +12,7 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Development
       ConnectionStrings__DefaultConnection: "Server=sqlserver;Database=PerformanceDb;User Id=sa;Password=YourStrongPassword123!;TrustServerCertificate=True"
+      Redis__ConnectionString: "redis:6379"
     volumes:
       - .:/src
       - /src/bin 
@@ -35,6 +36,15 @@ services:
       start_period: 20s
       timeout: 5s
 
+  redis:
+    image: redis:8-alpine
+    container_name: redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
 volumes:
   sql_data:
   nuget_cache:
+  redis_data:

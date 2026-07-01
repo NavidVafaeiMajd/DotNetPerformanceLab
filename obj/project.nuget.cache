@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "ZqznnKOPfi8=",
+  "dgSpecHash": "viU+biiNsCE=",
   "success": true,
   "projectFilePath": "/home/navid/Documents/PerformanceDotNet/PerformanceDotNet.csproj",
   "expectedPackageFiles": [
@@ -28,6 +28,7 @@
     "/home/navid/.nuget/packages/microsoft.entityframeworkcore.relational/10.0.9/microsoft.entityframeworkcore.relational.10.0.9.nupkg.sha512",
     "/home/navid/.nuget/packages/microsoft.entityframeworkcore.sqlserver/10.0.9/microsoft.entityframeworkcore.sqlserver.10.0.9.nupkg.sha512",
     "/home/navid/.nuget/packages/microsoft.entityframeworkcore.tools/10.0.9/microsoft.entityframeworkcore.tools.10.0.9.nupkg.sha512",
+    "/home/navid/.nuget/packages/microsoft.extensions.caching.stackexchangeredis/10.0.9/microsoft.extensions.caching.stackexchangeredis.10.0.9.nupkg.sha512",
     "/home/navid/.nuget/packages/microsoft.extensions.dependencymodel/10.0.9/microsoft.extensions.dependencymodel.10.0.9.nupkg.sha512",
     "/home/navid/.nuget/packages/microsoft.identity.client/4.73.1/microsoft.identity.client.4.73.1.nupkg.sha512",
     "/home/navid/.nuget/packages/microsoft.identity.client.extensions.msal/4.73.1/microsoft.identity.client.extensions.msal.4.73.1.nupkg.sha512",
@@ -42,6 +43,8 @@
     "/home/navid/.nuget/packages/microsoft.visualstudio.solutionpersistence/1.0.52/microsoft.visualstudio.solutionpersistence.1.0.52.nupkg.sha512",
     "/home/navid/.nuget/packages/mono.texttemplating/3.0.0/mono.texttemplating.3.0.0.nupkg.sha512",
     "/home/navid/.nuget/packages/newtonsoft.json/13.0.3/newtonsoft.json.13.0.3.nupkg.sha512",
+    "/home/navid/.nuget/packages/pipelines.sockets.unofficial/2.2.8/pipelines.sockets.unofficial.2.2.8.nupkg.sha512",
+    "/home/navid/.nuget/packages/stackexchange.redis/2.7.27/stackexchange.redis.2.7.27.nupkg.sha512",
     "/home/navid/.nuget/packages/system.clientmodel/1.5.1/system.clientmodel.1.5.1.nupkg.sha512",
     "/home/navid/.nuget/packages/system.codedom/6.0.0/system.codedom.6.0.0.nupkg.sha512",
     "/home/navid/.nuget/packages/system.composition/9.0.0/system.composition.9.0.0.nupkg.sha512",
@@ -56,5 +59,18 @@
     "/home/navid/.nuget/packages/system.security.cryptography.pkcs/9.0.4/system.security.cryptography.pkcs.9.0.4.nupkg.sha512",
     "/home/navid/.nuget/packages/system.security.cryptography.protecteddata/9.0.4/system.security.cryptography.protecteddata.9.0.4.nupkg.sha512"
   ],
-  "logs": []
+  "logs": [
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'Microsoft.OpenApi' 2.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-v5pm-xwqc-g5wc",
+      "projectPath": "/home/navid/Documents/PerformanceDotNet/PerformanceDotNet.csproj",
+      "warningLevel": 1,
+      "filePath": "/home/navid/Documents/PerformanceDotNet/PerformanceDotNet.csproj",
+      "libraryId": "Microsoft.OpenApi",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    }
+  ]
 }
