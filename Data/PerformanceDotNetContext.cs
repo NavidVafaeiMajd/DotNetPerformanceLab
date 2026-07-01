@@ -18,13 +18,6 @@ public class PerformanceDotNetContext : DbContext
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
-
-        modelBuilder.Entity<User>().HasIndex(x => x.Email).IsUnique();
-
-        modelBuilder.Entity<Product>().HasIndex(x => x.Name);
-
-        modelBuilder.Entity<Order>().HasIndex(x => x.UserId);
-
-        modelBuilder.Entity<OrderItem>().HasIndex(x => x.ProductId);
+ 
     }
 }
