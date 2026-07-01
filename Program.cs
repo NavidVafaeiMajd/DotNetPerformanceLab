@@ -15,6 +15,8 @@ builder
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
+builder.Services.AddMemoryCache();
+
 builder.Services.AddDbContext<PerformanceDotNetContext>(options =>
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("DefaultConnection"),
@@ -35,7 +37,7 @@ using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<PerformanceDotNetContext>();
 
-    await db.Database.MigrateAsync();
+    // await db.Database.MigrateAsync();
     // var seeder = scope.ServiceProvider.GetRequiredService<DataSeeder>();
 
     // await seeder.SeedAsync();
