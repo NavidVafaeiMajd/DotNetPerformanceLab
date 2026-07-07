@@ -3,6 +3,8 @@ using Microsoft.EntityFrameworkCore;
 using PerformanceDotNet.Messaging.Configuration;
 using PerformanceDotNet.Messaging.Connection;
 using PerformanceDotNet.Messaging.Producer;
+using PerformanceDotNet.Messaging.Consumer;
+using PerformanceDotNet.Messaging.BackgroundServices;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -47,6 +49,10 @@ builder.Services.Configure<RabbitMqOptions>(
 builder.Services.AddSingleton<IRabbitMqConnection, RabbitMqConnection>();
 
 builder.Services.AddSingleton<IMessagePublisher, RabbitMqPublisher>();
+
+builder.Services.AddScoped<OrderConsumer>();
+
+builder.Services.AddHostedService<RabbitMqConsumerService>();
 
 //end of rabbitmq
 builder.Services.AddScoped<DataSeeder>();
