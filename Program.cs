@@ -2,6 +2,7 @@ using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using PerformanceDotNet.Messaging.Configuration;
 using PerformanceDotNet.Messaging.Connection;
+using PerformanceDotNet.Messaging.Producer;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -45,6 +46,9 @@ builder.Services.Configure<RabbitMqOptions>(
 
 builder.Services.AddSingleton<IRabbitMqConnection, RabbitMqConnection>();
 
+builder.Services.AddSingleton<IMessagePublisher, RabbitMqPublisher>();
+
+//end of rabbitmq
 builder.Services.AddScoped<DataSeeder>();
 
 var app = builder.Build();
