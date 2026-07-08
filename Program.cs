@@ -29,16 +29,20 @@ builder.Services.AddStackExchangeRedisCache(options =>
     options.InstanceName = "PerformanceDotNet:";
 });
 
-builder.Services.AddDbContext<PerformanceDotNetContext>(options =>
-    options.UseSqlServer(
-        builder.Configuration.GetConnectionString("DefaultConnection"),
-        sqlOptions =>
-            sqlOptions.EnableRetryOnFailure(
-                maxRetryCount: 5,
-                maxRetryDelay: TimeSpan.FromSeconds(10),
-                errorNumbersToAdd: null
-            )
-    )
+builder.Services.AddDbContextPool<PerformanceDotNetContext>(
+    options =>
+    {
+        options.UseSqlServer(
+            builder.Configuration.GetConnectionString("DefaultConnection"),
+            sqlOptions =>
+                sqlOptions.EnableRetryOnFailure(
+                    maxRetryCount: 5,
+                    maxRetryDelay: TimeSpan.FromSeconds(10),
+                    errorNumbersToAdd: null
+                )
+        );
+    },
+    poolSize: 256
 );
 
 //rabbitmq

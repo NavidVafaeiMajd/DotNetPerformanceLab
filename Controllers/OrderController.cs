@@ -1,5 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using PerformanceDotNet.Messaging;
+using PerformanceDotNet.Messaging.Contracts;
+using PerformanceDotNet.Messaging.Producer;
 
 public class CreateOrderDto
 {
@@ -21,9 +24,12 @@ public class OrderController : ControllerBase
 {
     private readonly PerformanceDotNetContext _db;
 
-    public OrderController(PerformanceDotNetContext db)
+    private readonly IMessagePublisher _publisher;
+
+    public OrderController(PerformanceDotNetContext db, IMessagePublisher publisher)
     {
         _db = db;
+        _publisher = publisher;
     }
 
     [HttpGet]
@@ -46,29 +52,20 @@ public class OrderController : ControllerBase
     [HttpPost]
     public async Task<IActionResult> CreateOrder([FromBody] CreateOrderDto dto)
     {
-        var productId = dto.Items.Select(i => i.ProductId).ToList();
-        var products = await _db.Products.Where(p => productId.Contains(p.Id)).ToListAsync();
-
-        var order = new Order { UserId = dto.UserId, Status = OrderStatus.Pending };
-        foreach (var item in dto.Items)
+        var message = new CreateOrderMessage
         {
-            var product = products.First(p => p.Id == item.ProductId);
-
-            order.Items.Add(
-                new OrderItem
+            UserId = dto.UserId,
+            Items = dto
+                .Items.Select(x => new CreateOrderItemMessage
                 {
-                    ProductId = product.Id,
-                    Quantity = item.Quantity,
-                    UnitPrice = product.Price,
-                }
-            );
-        }
-        order.TotalPrice = order.Items.Sum(x => x.Quantity * x.UnitPrice);
+                    ProductId = x.ProductId,
+                    Quantity = x.Quantity,
+                })
+                .ToList(),
+        };
 
-        _db.Orders.Add(order);
+        await _publisher.PublishAsync(QueueNames.Orders, message);
 
-        await _db.SaveChangesAsync();
-
-        return Ok(order.Id);
+        return Accepted();
     }
 }

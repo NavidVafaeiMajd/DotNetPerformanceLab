@@ -32,6 +32,13 @@ public sealed class RabbitMqConsumerService : BackgroundService
             cancellationToken: stoppingToken
         );
 
+        await channel.BasicQosAsync(
+            prefetchSize: 0,
+            prefetchCount: 100                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              add,
+            global: false,
+            cancellationToken: stoppingToken
+        );
+
         var consumer = new AsyncEventingBasicConsumer(channel);
 
         consumer.ReceivedAsync += async (_, ea) =>
